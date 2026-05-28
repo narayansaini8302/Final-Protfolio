@@ -44,3 +44,19 @@
 html {
   scroll-behavior: smooth;
 }
+* {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body, html, #root {
+  overflow-x: hidden !important;
+  width: 100%;
+  position: relative;
+}
+@media (max-width: 768px) {
+  .fixed.top-16 {
+    width: 100%;
+    left: 0;
+    right: 0;
+  }
+}
