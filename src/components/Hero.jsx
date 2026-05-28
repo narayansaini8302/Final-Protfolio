@@ -26,6 +26,17 @@ const Hero = () => {
     },
   }
 
+  // Handle resume download
+  const handleResumeDownload = () => {
+    const resumeUrl = '/resume.pdf'
+    const link = document.createElement('a')
+    link.href = resumeUrl
+    link.download = 'Narayan_Lal_Mali_Resume.pdf'
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  }
+
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
       {/* Animated Background */}
@@ -51,12 +62,12 @@ const Hero = () => {
         />
       </div>
       
-      {/* Changed from animate="visible" to whileInView for two-directional animation */}
+      {/* Main Content */}
       <motion.div
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: false, amount: 0.2 }}  // ← This enables two-directional animation
+        viewport={{ once: false, amount: 0.2 }}
         className="relative z-10 text-center px-6"
       >
         <motion.div variants={itemVariants} className="inline-block mb-4">
@@ -94,7 +105,7 @@ const Hero = () => {
           200+ DSA problems solved | Google Cloud Certified | B.Tech CSE @ JECRC University
         </motion.p>
         
-        <motion.div variants={itemVariants} className="flex gap-4 justify-center">
+        <motion.div variants={itemVariants} className="flex flex-wrap gap-4 justify-center">
           <motion.a
             whileHover={{ scale: 1.05, boxShadow: "0 0 25px rgba(16,185,129,0.4)" }}
             whileTap={{ scale: 0.95 }}
@@ -103,6 +114,7 @@ const Hero = () => {
           >
             Get In Touch
           </motion.a>
+          
           <motion.a
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
@@ -134,20 +146,36 @@ const Hero = () => {
             </motion.a>
           ))}
         </motion.div>
+
+        {/* Floating Resume Download Button - Below Social Icons */}
+        <motion.div 
+          variants={itemVariants}
+          className="flex justify-center mt-8"
+        >
+          <motion.button
+            whileHover={{ scale: 1.05, y: -3 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={handleResumeDownload}
+            className="px-6 py-2.5 bg-accent/10 border border-accent text-accent rounded-full font-semibold hover:bg-accent hover:text-white transition-all duration-300 flex items-center gap-2 text-sm"
+          >
+            <i className="fas fa-download"></i>
+            Download Resume
+          </motion.button>
+        </motion.div>
       </motion.div>
       
       {/* Scroll Indicator */}
-      <motion.div
-        animate={{ y: [0, 15, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 cursor-pointer"
-        onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-      >
-        <div className="flex flex-col items-center gap-2">
-          <span className="text-text-secondary text-sm">Scroll Down</span>
-          <i className="fas fa-chevron-down text-accent animate-bounce"></i>
-        </div>
-      </motion.div>
+     <motion.div
+  animate={{ y: [0, 15, 0] }}
+  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+  className="absolute bottom-8 left-0 right-0 mx-auto w-fit cursor-pointer"
+  onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+>
+  <div className="flex flex-col items-center gap-2">
+    <span className="text-text-secondary text-sm">Scroll Down</span>
+    <i className="fas fa-chevron-down text-accent animate-bounce"></i>
+  </div>
+</motion.div>
     </section>
   )
 }

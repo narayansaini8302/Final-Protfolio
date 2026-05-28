@@ -1,11 +1,31 @@
-import React from 'react'
-import { motion } from 'framer-motion'
+import React, { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 
 const Certifications = () => {
+  const [selectedImage, setSelectedImage] = useState(null)
+
   const certifications = [
-    { name: "Google Cloud Computing Foundations Certificate", issuer: "Google / Credly", year: "2025", icon: "fab fa-google" },
-    { name: "Google Cloud Engineering Certificate", issuer: "Google / Credly", year: "2025", icon: "fab fa-google" },
-    { name: "C++ & OOP Certification", issuer: "Great Learning", year: "2024", icon: "fas fa-certificate" }
+    { 
+      name: "Google Cloud Computing Foundations Certificate", 
+      issuer: "Google / Credly", 
+      year: "2025", 
+      icon: "fab fa-google",
+      image: "/g1.jpeg"
+    },
+    { 
+      name: "Google Cloud Engineering Certificate", 
+      issuer: "Google / Credly", 
+      year: "2025", 
+      icon: "fab fa-google",
+      image: "/g2.jpeg"
+    },
+    { 
+      name: "C++ & OOP Certification", 
+      issuer: "Great Learning", 
+      year: "2024", 
+      icon: "fas fa-certificate",
+      image: "/image.png"
+    }
   ]
 
   const achievements = [
@@ -44,11 +64,11 @@ const Certifications = () => {
   return (
     <section id="certifications" className="py-24 px-6 border-t border-gray-200 dark:border-gray-800">
       <div className="container mx-auto max-w-6xl">
-        {/* Header - Animates in both directions */}
+        {/* Header */}
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: false, amount: 0.2 }}  // ← Changed to false
+          viewport={{ once: false, amount: 0.2 }}
           variants={headerVariants}
           className="text-center mb-16"
         >
@@ -60,7 +80,7 @@ const Certifications = () => {
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8">
-          {/* Certifications Column */}
+          {/* Certifications Column - WITH IMAGES */}
           <div>
             <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
               <i className="fas fa-award text-[#10B981]"></i> Certifications
@@ -72,16 +92,37 @@ const Certifications = () => {
                   custom={idx}
                   initial="hidden"
                   whileInView="visible"
-                  viewport={{ once: false, amount: 0.2 }}  // ← Changed to false
+                  viewport={{ once: false, amount: 0.2 }}
                   variants={certVariants}
                   whileHover={{ scale: 1.02 }}
                   className="bg-white dark:bg-[#171717] rounded-xl p-4 border border-gray-200 dark:border-gray-800 hover:border-[#10B981] transition-all"
                 >
                   <div className="flex items-center gap-4">
-                    <i className={`${cert.icon} text-2xl text-[#10B981]`}></i>
-                    <div>
-                      <h4 className="font-semibold text-gray-900 dark:text-white">{cert.name}</h4>
-                      <p className="text-gray-500 dark:text-[#A1A1AA] text-sm">{cert.issuer} • {cert.year}</p>
+                    {/* Clickable Certificate Image */}
+                    <motion.div 
+                      className="flex-shrink-0 cursor-pointer"
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => setSelectedImage(cert.image)}
+                    >
+                      <img 
+                        src={cert.image} 
+                        alt={cert.name}
+                        className="w-16 h-16 rounded-lg object-cover border border-gray-200 dark:border-gray-700"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = 'https://via.placeholder.com/64x64?text=Certificate';
+                        }}
+                      />
+                    </motion.div>
+                    
+                    {/* Certificate Info */}
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2">
+                        <i className={`${cert.icon} text-[#10B981]`}></i>
+                        <h4 className="font-semibold text-gray-900 dark:text-white">{cert.name}</h4>
+                      </div>
+                      <p className="text-gray-500 dark:text-[#A1A1AA] text-sm mt-1">{cert.issuer} • {cert.year}</p>
                     </div>
                   </div>
                 </motion.div>
@@ -89,7 +130,7 @@ const Certifications = () => {
             </div>
           </div>
 
-          {/* Achievements Column */}
+          {/* Achievements Column - NO IMAGES (KEPT SAME) */}
           <div>
             <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
               <i className="fas fa-trophy text-[#10B981]"></i> Achievements
@@ -101,7 +142,7 @@ const Certifications = () => {
                   custom={idx}
                   initial="hidden"
                   whileInView="visible"
-                  viewport={{ once: false, amount: 0.2 }}  // ← Changed to false
+                  viewport={{ once: false, amount: 0.2 }}
                   variants={achievementVariants}
                   whileHover={{ scale: 1.02 }}
                   className="bg-white dark:bg-[#171717] rounded-xl p-4 border border-gray-200 dark:border-gray-800 hover:border-[#10B981] transition-all"
@@ -116,6 +157,48 @@ const Certifications = () => {
           </div>
         </div>
       </div>
+
+      {/* Image Popup/Modal */}
+      <AnimatePresence>
+        {selectedImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedImage(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.3, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.3, opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="relative max-w-4xl mx-4"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Close Button */}
+              <button
+                onClick={() => setSelectedImage(null)}
+                className="absolute -top-12 right-0 text-white hover:text-[#10B981] transition-colors"
+              >
+                <i className="fas fa-times text-2xl"></i>
+              </button>
+              
+              {/* Image */}
+              <img 
+                src={selectedImage} 
+                alt="Certificate"
+                className="w-full h-auto rounded-lg shadow-2xl"
+              />
+              
+              {/* Zoom Hint */}
+              <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black/50 text-white text-xs px-3 py-1 rounded-full">
+                Click anywhere to close
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   )
 }
