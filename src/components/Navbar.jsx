@@ -1,194 +1,169 @@
-import React, { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { useTheme } from '../context/ThemeContext'
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Download, Menu, X } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
 
-const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const { isDark, toggleTheme } = useTheme()
+export const RESUME_URL = '/NarayanLalMali-Resume.pdf';
 
-  // Lock body scroll when mobile menu is open
+const NAV_ITEMS = [
+  { id: 'work', label: 'Work', href: '#work' },
+  { id: 'about', label: 'About', href: '#about' },
+  { id: 'skills', label: 'Skills', href: '#skills' },
+  { id: 'credentials', label: 'Credentials', href: '#credentials' },
+];
+
+export default function Navbar() {
+  const [hidden, setHidden] = useState(false);
+  const [activeId, setActiveId] = useState('about');
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
-  }, [mobileMenuOpen])
+    let lastScrollY = window.scrollY;
 
-  useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const navItems = ['Home', 'About', 'Skills', 'Experience', 'Projects', 'Certifications', 'Contact']
-
-  // Animation variants for mobile menu
-  const mobileMenuVariants = {
-    hidden: { 
-      opacity: 0, 
-      x: '100%'
-    },
-    visible: { 
-      opacity: 1, 
-      x: 0,
-      transition: { 
-        type: "spring", 
-        stiffness: 300, 
-        damping: 30 
+      const currentY = window.scrollY;
+      if (currentY > 120 && currentY > lastScrollY + 6) {
+        setHidden(true);
+        setMobileOpen(false);
+      } else if (currentY < lastScrollY - 6 || currentY <= 80) {
+        setHidden(false);
       }
-    },
-    exit: {
-      opacity: 0,
-      x: '100%',
-      transition: { duration: 0.3 }
-    }
-  }
+      lastScrollY = currentY;
+    };
 
-  const mobileItemVariants = {
-    hidden: { x: 50, opacity: 0 },
-    visible: (idx) => ({ 
-      x: 0, 
-      opacity: 1,
-      transition: { delay: idx * 0.05, duration: 0.3 }
-    })
-  }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(Boolean);
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        });
+      },
+      { rootMargin: '-38% 0px -48% 0px' }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <>
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6, type: "spring", stiffness: 100 }}
-        className={`fixed top-0 w-full z-50 transition-all duration-500 ${
-          scrolled 
-            ? 'bg-white/90 dark:bg-[#171717]/95 backdrop-blur-xl shadow-lg dark:shadow-2xl py-3 sm:py-4' 
-            : 'bg-transparent py-4 sm:py-6'
-        }`}
-      >
-        <div className="w-full px-4 sm:px-6 md:px-8">
-          <div className="flex justify-between items-center">
-            {/* Logo */}
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="text-xl sm:text-2xl font-bold cursor-pointer"
-            >
-              <span className="text-gradient">Narayan.dev</span>
-            </motion.div>
-            
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-6 lg:gap-8">
-              {navItems.map((item) => (
-                <motion.a
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  whileHover={{ scale: 1.1, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="text-gray-600 dark:text-[#A1A1AA] hover:text-[#10B981] dark:hover:text-[#10B981] transition-all duration-300 text-sm tracking-wide"
-                >
-                  {item}
-                </motion.a>
-              ))}
-            </div>
-            
-            <div className="flex items-center gap-2 sm:gap-4">
-              {/* Theme Toggle Button */}
-              <motion.button
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                onClick={toggleTheme}
-                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-100 dark:bg-[#171717] flex items-center justify-center shadow-md hover:shadow-lg transition-all border border-gray-200 dark:border-gray-800"
+    <header
+      data-hidden={hidden ? 'true' : 'false'}
+      className={`fixed left-4 right-4 top-4 z-40 mx-auto max-w-[1120px] transition-all duration-300 sm:left-8 sm:right-8 ${
+        hidden ? '-translate-y-24 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
+      }`}
+    >
+      <div className="glass-navigation flex h-[68px] items-center justify-between rounded-[22px] pl-6 pr-4 sm:pl-7 sm:pr-[22px]">
+        {/* Wordmark */}
+        <a
+          href="#top"
+          className="font-display text-[20px] tracking-[-0.3px] text-[#f1eee8] transition-colors hover:text-[#ff8c59]"
+        >
+          {PROFILE.name}
+        </a>
+
+        {/* Desktop navigation */}
+        <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                className={`relative rounded-xl px-3 py-2 text-[12px] tracking-[0.2px] transition-colors ${
+                  isActive
+                    ? 'bg-white/[0.06] text-[#f1eee8]'
+                    : 'text-[#b6b4ae] hover:text-[#f1eee8]'
+                }`}
               >
-                {isDark ? (
-                  <i className="fas fa-sun text-yellow-500 text-sm sm:text-base"></i>
-                ) : (
-                  <i className="fas fa-moon text-[#10B981] text-sm sm:text-base"></i>
+                {item.label}
+                {isActive && (
+                  <span
+                    className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#ff8c59]"
+                    aria-hidden="true"
+                  />
                 )}
-              </motion.button>
-              
-              {/* Hire Me Button */}
-              <motion.a
-                whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(16,185,129,0.3)" }}
-                whileTap={{ scale: 0.95 }}
-                href="#contact"
-                className="px-3 sm:px-5 py-1.5 sm:py-2 bg-[#10B981] text-white rounded-full text-xs sm:text-sm font-semibold hover:shadow-lg transition-all"
+              </a>
+            );
+          })}
+
+          {/* Resume download button */}
+          <a
+            href={RESUME_URL}
+            download="NarayanLalMali-Resume.pdf"
+            className="inline-flex items-center gap-2 rounded-[30px] border border-[#5f503e] px-4 py-[10px] text-[12px] text-[#e5cbb0] transition-all duration-300 hover:border-[#ff8c59] hover:bg-[#ff8c59] hover:text-[#0c0c0c]"
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span>Resume</span>
+          </a>
+
+          {/* Let's talk CTA */}
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 rounded-[30px] border border-[#4c4c4c] px-[18px] py-[10px] text-[12px] text-[#f1eee8] transition-all duration-300 hover:border-[#ff8c59] hover:bg-[#ff8c59] hover:text-[#0c0c0c]"
+          >
+            <span>Let&apos;s talk</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </nav>
+
+        {/* Mobile menu toggle */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          className="inline-flex items-center gap-2 rounded-full border border-[#4c4c4c] px-4 py-2 text-[12px] text-[#f1eee8] transition-colors hover:border-[#ff8c59] lg:hidden"
+        >
+          <span>{mobileOpen ? 'Close' : 'Menu'}</span>
+          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </button>
+      </div>
+
+      {/* Mobile glass menu drawer */}
+      {mobileOpen && (
+        <div className="glass-navigation mt-3 rounded-[22px] p-6 lg:hidden">
+          <nav aria-label="Mobile navigation" className="flex flex-col">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-between border-b border-[rgba(241,238,232,0.16)] py-4 font-display text-[28px] text-[#f1eee8] transition-colors hover:text-[#ff8c59]"
               >
-                Hire Me
-              </motion.a>
-              
-              {/* Mobile Menu Button */}
-              <motion.button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                whileTap={{ scale: 0.9 }}
-                className="md:hidden w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-100 dark:bg-[#171717] flex items-center justify-center border border-gray-200 dark:border-gray-800"
-              >
-                <motion.i
-                  animate={{ rotate: mobileMenuOpen ? 90 : 0 }}
-                  transition={{ duration: 0.3 }}
-                  className={`fas ${mobileMenuOpen ? 'fa-times' : 'fa-bars'} text-gray-900 dark:text-white text-sm sm:text-base`}
-                ></motion.i>
-              </motion.button>
-            </div>
+                <span>{item.label}</span>
+                <ArrowUpRight className="h-5 w-5 text-[#9d9d9d]" />
+              </a>
+            ))}
+          </nav>
+
+          {/* Mobile CTA row: Resume + Let's talk */}
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            <a
+              href={RESUME_URL}
+              download="NarayanLalMali-Resume.pdf"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center justify-center gap-2 rounded-[30px] border border-[#5f503e] py-3.5 text-[13px] font-medium text-[#e5cbb0] transition-colors hover:bg-[#ff8c59] hover:text-[#0c0c0c]"
+            >
+              <Download className="h-4 w-4" />
+              <span>Resume</span>
+            </a>
+            <a
+              href="#contact"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center justify-center gap-2 rounded-[30px] bg-[#e4d8c6] py-3.5 text-[13px] font-medium text-[#17120d] transition-colors hover:bg-[#ff8c59] hover:text-[#0c0c0c]"
+            >
+              <span>Let&apos;s talk</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
           </div>
         </div>
-      </motion.nav>
-
-      {/* Mobile Menu - Slide from right */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <>
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 bg-black/50 z-40 md:hidden"
-            />
-            
-            {/* Menu Panel */}
-            <motion.div
-              variants={mobileMenuVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="fixed top-0 right-0 h-full w-64 sm:w-80 z-40 md:hidden bg-white dark:bg-[#171717] shadow-2xl"
-            >
-              <div className="flex flex-col pt-20 px-6">
-                {navItems.map((item, idx) => (
-                  <motion.a
-                    key={item}
-                    custom={idx}
-                    variants={mobileItemVariants}
-                    href={`#${item.toLowerCase()}`}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block py-4 text-gray-600 dark:text-[#A1A1AA] hover:text-[#10B981] dark:hover:text-[#10B981] transition-colors border-b border-gray-200 dark:border-gray-800 text-base"
-                  >
-                    {item}
-                  </motion.a>
-                ))}
-                
-                {/* Mobile Resume Button */}
-                <motion.a
-                  custom={navItems.length}
-                  variants={mobileItemVariants}
-                  href="/resume.pdf"
-                  download
-                  className="mt-6 px-4 py-3 bg-[#10B981] text-white rounded-xl font-semibold text-center hover:bg-[#059669] transition-all"
-                >
-                  Download Resume
-                </motion.a>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-    </>
-  )
+      )}
+    </header>
+  );
 }
-
-export default Navbar

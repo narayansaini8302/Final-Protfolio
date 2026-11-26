@@ -1,16 +1,52 @@
-# React + Vite
+# Narayan Lal Mali — Engineering & Design Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> A modern, editorial 3D portfolio showcasing full-stack engineering, cloud architecture, and algorithmic problem solving.
 
-Currently, two official plugins are available:
+Live URL: [https://narayanlalmali.dev](https://github.com/narayansaini8302/Final-Protfolio)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Features & Highlights
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Seamless Blended Hero**: High-contrast black & white studio portrait seamlessly integrated into a deep `#030303` canvas with soft vignette gradients.
+- **Ambient 3D Depth**: Interactive Three.js scroll-reactive wireframe geometry, orbital rings, and depth parallax.
+- **Modern Stack**: Built with React 19, Vite, Tailwind CSS v4, Framer Motion, Lenis smooth scrolling, and Lucide icons.
+- **Fluid Micro-interactions**: Custom cursor with spring damping, magnetic hover states, interactive 3D tilt cards, and sound/motion accessibility toggle.
+- **Proof & Metrics**: Highlights 200+ LeetCode problems solved, 8.63 CGPA at JECRC University, 2× Google Cloud certifications, and full-stack cloud projects.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠️ Tech Stack
+
+- **Frontend**: React 19, Vite, Tailwind CSS v4, Framer Motion, Lenis
+- **3D / Graphics**: Three.js, @react-three/fiber, @react-three/drei, GSAP
+- **Icons**: Lucide React
+- **Deployment**: Vercel / Cloudflare Pages
+
+---
+
+## 🚀 Getting Started
+
+```bash
+# Clone the repository
+git clone https://github.com/narayansaini8302/Final-Protfolio.git
+cd Final-Protfolio
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+```
+
+---
+
+## 📬 Contact & Connect
+
+- **GitHub**: [@narayansaini8302](https://github.com/narayansaini8302)
+- **LinkedIn**: [in/narayansaini8302](https://linkedin.com/in/narayansaini8302)
+- **LeetCode**: [narayansaini8302](https://leetcode.com/narayansaini8302)
+- **Email**: narayansaini8302@gmail.com
