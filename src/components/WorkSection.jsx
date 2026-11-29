@@ -79,16 +79,16 @@ function StaffSyncPreview() {
   return (
     <div className="flex h-full flex-col justify-between bg-[#090909] p-5">
       <div className="flex items-center justify-between border-b border-[rgba(241,238,232,0.1)] pb-3">
-        <span className="font-mono text-[9px] uppercase tracking-[1.4px] text-[#e5cbb0]">STAFFSYNC · BIOMETRIC KIOSK</span>
+        <span className="font-mono text-[9px] uppercase tracking-[1.4px] text-[#e5cbb0]">STAFFSYNC · WORKFORCE &amp; PAYROLL</span>
         <span className="rounded-full border border-[#ff8c59]/40 bg-[#ff8c59]/10 px-2.5 py-0.5 font-mono text-[9px] text-[#ff8c59]">
-          FACE ID + PAYROLL
+          VERCEL + RAILWAY
         </span>
       </div>
       <div className="my-5 space-y-2.5">
         {[
-          { label: 'Face Recognition Punch', status: 'Python + dlib', accent: '#ff8c59' },
-          { label: 'Daily-Wage Payroll Engine', status: 'PF / Tax Slabs', accent: '#e4d8c6' },
-          { label: 'PDF Payslips & SMTP Mail', status: 'Prisma + Redis', accent: '#9d9d9d' },
+          { label: 'Employees & Attendance', status: 'Manual Tracking', accent: '#ff8c59' },
+          { label: 'Payroll & Client Billing', status: 'Auto Invoices', accent: '#e4d8c6' },
+          { label: 'Payslips, Annexures & Letters', status: 'Puppeteer PDF', accent: '#9d9d9d' },
         ].map((row) => (
           <div key={row.label} className="flex items-center justify-between border border-[rgba(241,238,232,0.1)] bg-[#0f0f0f] px-3 py-2.5">
             <span className="font-mono text-[10px] tracking-[0.8px] text-[#d4d0c8]">{row.label}</span>
@@ -97,7 +97,7 @@ function StaffSyncPreview() {
         ))}
       </div>
       <div className="flex flex-wrap gap-1.5">
-        {['Next.js', 'TypeScript', 'Express.js', 'Prisma', 'PostgreSQL', 'Python'].map((tag) => (
+        {['React.js', 'TypeScript', 'Express.js', 'Prisma', 'PostgreSQL', 'Redis'].map((tag) => (
           <span key={tag} className="border border-[rgba(241,238,232,0.14)] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[1px] text-[#b8b4ac]">
             {tag}
           </span>
@@ -404,7 +404,7 @@ export default function WorkSection() {
                 <p>
                   <strong className="font-medium text-[#f1eee8]">RVisionAI</strong> pairs a React.js frontend with Node.js + Express.js backend, MongoDB persistence, and OpenAI API pipelines to parse resumes against job descriptions, surface skill gaps, generate interview questions, and export ATS-friendly resumes.{' '}
                   <strong className="font-medium text-[#f1eee8]">Nexora</strong> combines React.js with a Django REST backend, PostgreSQL database, JWT auth, Chart.js analytics, and client-side jsPDF financial reporting.{' '}
-                  <strong className="font-medium text-[#f1eee8]">StaffSync</strong> integrates a Next.js + TypeScript dashboard and biometric kiosk with an Express 5 + Prisma backend, PostgreSQL &amp; Redis, and a Python/dlib face-recognition microservice with automated PDF payslip generation.
+                  <strong className="font-medium text-[#f1eee8]">StaffSync</strong> pairs a React.js, Vite, and Tailwind CSS frontend (deployed on Vercel) with a Node.js, Express.js, TypeScript, PostgreSQL, and Prisma ORM backend (hosted on Railway), using Redis caching and Puppeteer to power manual attendance tracking, salary &amp; payroll processing, multi-client billing, and automated PDF generation for invoices, annexures, payslips, and joining letters.
                 </p>
                 <a href={PROFILE.githubUrl} target="_blank" rel="noreferrer" className="editorial-link mt-4 text-[13px] text-[#f1eee8]">
                   <span>Browse source repositories on GitHub</span>
