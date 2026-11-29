@@ -111,18 +111,33 @@ export const FEATURED_PROJECTS = [
     liveUrl: 'https://nexora-frontend-pink.vercel.app/',
     ctaLabel: 'Launch live demo',
   },
+  {
+    id: 'staffsync',
+    number: '03',
+    category: 'Biometric & Full-Stack System',
+    domain: 'staff-sync-frontend-six.vercel.app',
+    period: 'SEP 2026 – OCT 2026',
+    footerCaption: 'BIOMETRIC KIOSK & PAYROLL · SEP 2026 – OCT 2026',
+    title: 'StaffSync — Attendance & Payroll',
+    description:
+      'Production-ready attendance & payroll platform with face-recognition kiosk, daily-wage calculation, automated PDF payslips, and SMTP email delivery.',
+    tags: ['Next.js', 'TypeScript', 'Express.js', 'Prisma', 'PostgreSQL', 'Python'],
+    liveUrl: 'https://staff-sync-frontend-six.vercel.app/',
+    repoUrl: 'https://github.com/narayansaini8302/StaffSync',
+    ctaLabel: 'Launch live demo',
+  },
 ];
 
 export const MORE_WORK_ROWS = [
   {
-    index: '04 / FULL-STACK & CLOUD',
+    index: '05 / FULL-STACK & CLOUD',
     title: '5+ Full-Stack & Cloud Builds',
     badge: 'VERCEL / RENDER',
     href: 'https://github.com/narayansaini8302',
     external: true,
   },
   {
-    index: '05 / ALGORITHMIC PRACTICE',
+    index: '06 / ALGORITHMIC PRACTICE',
     title: '200+ DSA Problems Solved',
     badge: 'LEETCODE / GFG',
     href: 'https://leetcode.com/narayansaini8302',

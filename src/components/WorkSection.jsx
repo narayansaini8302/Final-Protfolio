@@ -75,10 +75,43 @@ function NexoraPreview() {
   );
 }
 
+function StaffSyncPreview() {
+  return (
+    <div className="flex h-full flex-col justify-between bg-[#090909] p-5">
+      <div className="flex items-center justify-between border-b border-[rgba(241,238,232,0.1)] pb-3">
+        <span className="font-mono text-[9px] uppercase tracking-[1.4px] text-[#e5cbb0]">STAFFSYNC · BIOMETRIC KIOSK</span>
+        <span className="rounded-full border border-[#ff8c59]/40 bg-[#ff8c59]/10 px-2.5 py-0.5 font-mono text-[9px] text-[#ff8c59]">
+          FACE ID + PAYROLL
+        </span>
+      </div>
+      <div className="my-5 space-y-2.5">
+        {[
+          { label: 'Face Recognition Punch', status: 'Python + dlib', accent: '#ff8c59' },
+          { label: 'Daily-Wage Payroll Engine', status: 'PF / Tax Slabs', accent: '#e4d8c6' },
+          { label: 'PDF Payslips & SMTP Mail', status: 'Prisma + Redis', accent: '#9d9d9d' },
+        ].map((row) => (
+          <div key={row.label} className="flex items-center justify-between border border-[rgba(241,238,232,0.1)] bg-[#0f0f0f] px-3 py-2.5">
+            <span className="font-mono text-[10px] tracking-[0.8px] text-[#d4d0c8]">{row.label}</span>
+            <span className="font-mono text-[9px] uppercase tracking-[1.2px]" style={{ color: row.accent }}>{row.status}</span>
+          </div>
+        ))}
+      </div>
+      <div className="flex flex-wrap gap-1.5">
+        {['Next.js', 'TypeScript', 'Express.js', 'Prisma', 'PostgreSQL', 'Python'].map((tag) => (
+          <span key={tag} className="border border-[rgba(241,238,232,0.14)] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[1px] text-[#b8b4ac]">
+            {tag}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function WorkSection() {
   const [notesOpen, setNotesOpen] = useState(false);
   const primary = FEATURED_PROJECTS[0];
   const secondary = FEATURED_PROJECTS[1];
+  const tertiary = FEATURED_PROJECTS[2];
 
   return (
     <section id="work" className="chapter">
@@ -225,45 +258,98 @@ export default function WorkSection() {
           </div>
         </motion.article>
 
-        {/* Card 03: InternPe */}
+        {/* Card 03: StaffSync */}
         <motion.article variants={staggerItem} className="flex flex-col">
           <a
-            href="#experience"
-            className="group relative flex min-h-[296px] flex-col justify-between overflow-hidden border border-[rgba(241,238,232,0.18)] bg-[#0b0b0b] p-6 transition-colors hover:border-[#ff8c59]/50"
+            href={tertiary.liveUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="group relative block border border-[rgba(241,238,232,0.18)] bg-[#0b0b0b] transition-colors hover:border-[#ff8c59]/50"
           >
-            <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(circle at 80% 25%, rgba(255,140,89,0.11), transparent 55%)' }} />
-            <div className="relative z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[1.5px] text-[#e5cbb0]">
-              <span>INDUSTRY INTERNSHIP</span>
-              <span>{EXPERIENCE.period}</span>
+            <div className="flex items-center justify-between border-b border-[rgba(241,238,232,0.14)] px-4 py-2.5">
+              <div className="flex items-center gap-1.5">
+                {[0,1,2].map(i => <span key={i} className="h-2 w-2 rounded-full bg-white/20" />)}
+              </div>
+              <span className="font-mono text-[10px] tracking-[1px] text-[#9d9d9d]">{tertiary.domain}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#9d9d9d] transition-colors group-hover:text-[#ff8c59]" />
             </div>
-            <div className="relative z-10 my-6">
-              <p className="font-mono text-[10px] uppercase tracking-[1.6px] text-[#9d9d9d]">{EXPERIENCE.company}</p>
-              <p className="mt-2 font-display text-[34px] leading-[1.08] text-[#f1eee8]">{EXPERIENCE.role}</p>
-              <p className="mt-3 max-w-[420px] text-[13px] leading-[1.6] text-[#aaa9a4]">{EXPERIENCE.bullets[0]}.</p>
-            </div>
-            <div className="relative z-10 flex items-center justify-between border-t border-[rgba(241,238,232,0.12)] pt-3 font-mono text-[9px] uppercase tracking-[1.5px] text-[#9d9d9d]">
-              <span>VERCEL · RENDER · TEAM DELIVERY</span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(241,238,232,0.28)] text-[#f1eee8] transition-colors group-hover:border-[#ff8c59] group-hover:bg-[#ff8c59] group-hover:text-[#0c0c0c]">
-                <ArrowUpRight className="h-4 w-4" />
-              </span>
-            </div>
+            <StaffSyncPreview />
+            <div className="border-t border-[rgba(241,238,232,0.12)] px-4 py-2.5 font-mono text-[9px] uppercase tracking-[1.5px] text-[#9d9d9d]">{tertiary.footerCaption}</div>
+            <motion.span
+              aria-hidden="true"
+              whileHover={{ scale: 1.1, backgroundColor: '#ff8c59', color: '#0c0c0c' }}
+              transition={{ duration: 0.25 }}
+              className="absolute -bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-full bg-[#f1eee8] text-[#0c0c0c] shadow-lg"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </motion.span>
           </a>
           <div className="mt-8">
             <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[1.6px]">
-              <span className="text-[#ff8c59]">03</span>
-              <span className="text-[#9d9d9d]">Professional experience</span>
+              <span className="text-[#ff8c59]">{tertiary.number}</span>
+              <span className="text-[#9d9d9d]">{tertiary.category}</span>
             </div>
-            <h3 className="mt-3 font-display text-[34px] leading-[1.1] tracking-[-0.02em] text-[#f1eee8]">{EXPERIENCE.company} — {EXPERIENCE.role}</h3>
-            <p className="mt-3 text-[14px] leading-[1.65] text-[#b4b1aa]">{EXPERIENCE.bullets[1]}. {EXPERIENCE.bullets[2]}.</p>
-            <div className="mt-5">
-              <a href="#experience" className="editorial-link text-[13px] text-[#f1eee8]">
-                <span>Read full experience &amp; timeline</span>
+            <h3 className="mt-3 font-display text-[34px] leading-[1.1] tracking-[-0.02em] text-[#f1eee8]">{tertiary.title}</h3>
+            <p className="mt-3 text-[14px] leading-[1.65] text-[#b4b1aa]">{tertiary.description}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-6">
+              <a href={tertiary.liveUrl} target="_blank" rel="noreferrer" className="editorial-link text-[13px] text-[#f1eee8]">
+                <span>{tertiary.ctaLabel}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              <a href={tertiary.repoUrl} target="_blank" rel="noreferrer" className="editorial-link text-[13px] text-[#c8c4bc]">
+                <span>GitHub repository</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>
         </motion.article>
       </motion.div>
+
+      {/* Card 04: InternPe */}
+      <motion.article
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        custom={0.15}
+        className="mt-16 grid grid-cols-1 items-center gap-9 border-t border-[rgba(241,238,232,0.16)] pt-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14"
+      >
+        <a
+          href="#experience"
+          className="group relative flex min-h-[260px] flex-col justify-between overflow-hidden border border-[rgba(241,238,232,0.18)] bg-[#0b0b0b] p-6 transition-colors hover:border-[#ff8c59]/50"
+        >
+          <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(circle at 80% 25%, rgba(255,140,89,0.11), transparent 55%)' }} />
+          <div className="relative z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[1.5px] text-[#e5cbb0]">
+            <span>INDUSTRY INTERNSHIP</span>
+            <span>{EXPERIENCE.period}</span>
+          </div>
+          <div className="relative z-10 my-6">
+            <p className="font-mono text-[10px] uppercase tracking-[1.6px] text-[#9d9d9d]">{EXPERIENCE.company}</p>
+            <p className="mt-2 font-display text-[34px] leading-[1.08] text-[#f1eee8]">{EXPERIENCE.role}</p>
+            <p className="mt-3 max-w-[460px] text-[13px] leading-[1.6] text-[#aaa9a4]">{EXPERIENCE.bullets[0]}.</p>
+          </div>
+          <div className="relative z-10 flex items-center justify-between border-t border-[rgba(241,238,232,0.12)] pt-3 font-mono text-[9px] uppercase tracking-[1.5px] text-[#9d9d9d]">
+            <span>VERCEL · RENDER · TEAM DELIVERY</span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(241,238,232,0.28)] text-[#f1eee8] transition-colors group-hover:border-[#ff8c59] group-hover:bg-[#ff8c59] group-hover:text-[#0c0c0c]">
+              <ArrowUpRight className="h-4 w-4" />
+            </span>
+          </div>
+        </a>
+        <div>
+          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[1.6px]">
+            <span className="text-[#ff8c59]">04</span>
+            <span className="text-[#9d9d9d]">Professional experience</span>
+          </div>
+          <h3 className="mt-3 font-display text-[34px] leading-[1.1] tracking-[-0.02em] text-[#f1eee8]">{EXPERIENCE.company} — {EXPERIENCE.role}</h3>
+          <p className="mt-3 text-[14px] leading-[1.65] text-[#b4b1aa]">{EXPERIENCE.bullets[1]}. {EXPERIENCE.bullets[2]}.</p>
+          <div className="mt-5">
+            <a href="#experience" className="editorial-link text-[13px] text-[#f1eee8]">
+              <span>Read full experience &amp; timeline</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+      </motion.article>
 
       {/* MORE WAYS I BUILD */}
       <div className="mt-20">
@@ -317,7 +403,8 @@ export default function WorkSection() {
               >
                 <p>
                   <strong className="font-medium text-[#f1eee8]">RVisionAI</strong> pairs a React.js frontend with Node.js + Express.js backend, MongoDB persistence, and OpenAI API pipelines to parse resumes against job descriptions, surface skill gaps, generate interview questions, and export ATS-friendly resumes.{' '}
-                  <strong className="font-medium text-[#f1eee8]">Nexora</strong> combines React.js with a Django REST backend, PostgreSQL database, JWT auth, Chart.js analytics, and client-side jsPDF financial reporting.
+                  <strong className="font-medium text-[#f1eee8]">Nexora</strong> combines React.js with a Django REST backend, PostgreSQL database, JWT auth, Chart.js analytics, and client-side jsPDF financial reporting.{' '}
+                  <strong className="font-medium text-[#f1eee8]">StaffSync</strong> integrates a Next.js + TypeScript dashboard and biometric kiosk with an Express 5 + Prisma backend, PostgreSQL &amp; Redis, and a Python/dlib face-recognition microservice with automated PDF payslip generation.
                 </p>
                 <a href={PROFILE.githubUrl} target="_blank" rel="noreferrer" className="editorial-link mt-4 text-[13px] text-[#f1eee8]">
                   <span>Browse source repositories on GitHub</span>
